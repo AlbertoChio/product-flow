@@ -1,0 +1,342 @@
+/* You can add global styles to this file, and also import other style files */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f5f5f5;
+}
+
+// Common form styles
+.form-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  h2 {
+    margin-top: 0;
+    color: #333;
+  }
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #333;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: #1976d2;
+      box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+    }
+
+    &.error {
+      border-color: #f44336;
+      box-shadow: 0 0 0 2px rgba(244, 67, 54, 0.2);
+    }
+  }
+
+  textarea.form-control {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .error-message {
+    color: #f44336;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+  }
+}
+
+.checkbox-list {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+
+  .checkbox-item {
+    padding: 0.75rem;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    input[type="checkbox"] {
+      margin: 0;
+    }
+
+    label {
+      margin: 0;
+      cursor: pointer;
+      flex: 1;
+
+      .step-description {
+        color: #666;
+        font-size: 0.875rem;
+      }
+    }
+  }
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  justify-content: flex-end;
+}
+
+// Common button styles
+.btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &.btn-primary {
+    background-color: #1976d2;
+    color: white;
+
+    &:hover:not(:disabled) {
+      background-color: #1565c0;
+    }
+  }
+
+  &.btn-secondary {
+    background-color: #757575;
+    color: white;
+
+    &:hover:not(:disabled) {
+      background-color: #616161;
+    }
+  }
+
+  &.btn-danger {
+    background-color: #f44336;
+    color: white;
+
+    &:hover:not(:disabled) {
+      background-color: #d32f2f;
+    }
+  }
+
+  &.btn-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+// List styles
+.list-container {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  h2 {
+    color: #333;
+    margin-bottom: 1.5rem;
+  }
+
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.data-table {
+  width: 100%;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th, td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background-color: #f5f5f5;
+      font-weight: 600;
+      color: #333;
+    }
+
+    tbody tr {
+      &:hover {
+        background-color: #f9f9f9;
+      }
+    }
+  }
+}
+
+// Status indicators
+.status {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+
+  &.status-draft {
+    background-color: #fff3e0;
+    color: #f57c00;
+  }
+
+  &.status-active {
+    background-color: #e8f5e8;
+    color: #2e7d32;
+  }
+
+  &.status-completed {
+    background-color: #e3f2fd;
+    color: #1976d2;
+  }
+
+  &.status-archived {
+    background-color: #f3e5f5;
+    color: #7b1fa2;
+  }
+}
+
+// Drag and Drop Global Styles
+.cdk-drag-preview {
+  box-sizing: border-box;
+  border-radius: 6px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3) !important;
+  background: white !important;
+  z-index: 1000;
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.4;
+  background: #f8f9fa;
+  border: 2px dashed #dee2e6;
+}
+
+.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.cdk-drop-list-dragging .drag-item:not(.cdk-drag-placeholder) {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.cdk-drop-list {
+  &.cdk-drop-list-receiving {
+    background-color: #e3f2fd !important;
+    border-color: #1976d2 !important;
+  }
+}
+
+// Enhanced status styles
+.status {
+  &.status-step-active {
+    background-color: #e8f5e8;
+    color: #2e7d32;
+  }
+  
+  &.status-field-required {
+    background-color: #ffebee;
+    color: #c62828;
+  }
+}
+
+// Workflow builder utilities
+.workflow-item {
+  position: relative;
+  
+  &::before {
+    content: '⋮⋮';
+    position: absolute;
+    left: 0.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 0.75rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .form-container, .list-container {
+    margin: 1rem;
+    padding: 1rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+
+    .btn {
+      width: 100%;
+    }
+  }
+
+  .data-table {
+    overflow-x: auto;
+
+    table {
+      min-width: 600px;
+    }
+  }
+  
+  .enhanced-product-form {
+    padding: 1rem;
+    
+    .workflow-content {
+      grid-template-columns: 1fr;
+    }
+    
+    .available-fields .available-fields-list {
+      grid-template-columns: 1fr;
+    }
+  }
+}

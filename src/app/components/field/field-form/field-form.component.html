@@ -1,0 +1,64 @@
+<div class="form-container">
+  <h2>{{ isEditMode ? 'Edit Field' : 'Create Field' }}</h2>
+  
+  <form [formGroup]="fieldForm" (ngSubmit)="onSubmit()" class="field-form">
+    <div class="form-group">
+      <label for="name">Field Name *</label>
+      <input 
+        type="text" 
+        id="name" 
+        formControlName="name" 
+        class="form-control"
+        [class.error]="fieldForm.get('name')?.invalid && fieldForm.get('name')?.touched">
+      <div class="error-message" *ngIf="fieldForm.get('name')?.invalid && fieldForm.get('name')?.touched">
+        <span *ngIf="fieldForm.get('name')?.errors?.['required']">Field name is required</span>
+        <span *ngIf="fieldForm.get('name')?.errors?.['minlength']">Field name must be at least 2 characters</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="type">Field Type *</label>
+      <select id="type" formControlName="type" class="form-control">
+        <option *ngFor="let type of availableFieldTypes" [value]="type">
+          {{ type | titlecase }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>
+        <input type="checkbox" formControlName="required">
+        Required Field
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label for="defaultValue">Default Value</label>
+      <input 
+        type="text" 
+        id="defaultValue" 
+        formControlName="defaultValue" 
+        class="form-control"
+        placeholder="Enter default value...">
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea 
+        id="description" 
+        formControlName="description" 
+        class="form-control"
+        rows="3"
+        placeholder="Enter field description..."></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="fieldForm.invalid">
+        {{ isEditMode ? 'Update' : 'Create' }} Field
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

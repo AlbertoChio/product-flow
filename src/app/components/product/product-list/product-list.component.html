@@ -1,0 +1,52 @@
+<div class="list-container">
+  <div class="list-header">
+    <h2>Products</h2>
+    <a routerLink="/products/new" class="btn btn-primary">Create New Product</a>
+  </div>
+
+  <div class="data-table" *ngIf="products$ | async as products; else noProducts">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th>Steps</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of products">
+          <td><strong>{{ product.name }}</strong></td>
+          <td>{{ product.description || 'No description' }}</td>
+          <td>
+            <span [class]="'status ' + getStatusClass(product.status)">
+              {{ product.status | titlecase }}
+            </span>
+          </td>
+          <td>{{ product.stepIds.length }} steps</td>
+          <td>{{ product.createdAt | date:'short' }}</td>
+          <td class="actions">
+            <select (change)="updateStatus(product.id, $any($event.target).value)" [value]="product.status" class="status-select">
+              <option value="draft">Draft</option>
+              <option value="active">Active</option>
+              <option value="completed">Completed</option>
+              <option value="archived">Archived</option>
+            </select>
+            <a [routerLink]="['/products', product.id]" class="btn btn-small btn-secondary">Edit</a>
+            <button (click)="deleteProduct(product.id)" class="btn btn-small btn-danger">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noProducts>
+    <div class="empty-state" style="text-align: center; padding: 3rem;">
+      <h3>No products found</h3>
+      <p>Create your first product to get started with managing your product flow.</p>
+      <a routerLink="/products/new" class="btn btn-primary">Create Product</a>
+    </div>
+  </ng-template>
+</div>

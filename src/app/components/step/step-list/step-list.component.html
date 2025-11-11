@@ -1,0 +1,42 @@
+<div class="list-container">
+  <div class="list-header">
+    <h2>Steps</h2>
+    <a routerLink="/steps/new" class="btn btn-primary">Create New Step</a>
+  </div>
+
+  <div class="data-table" *ngIf="steps$ | async as steps; else noSteps">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Order</th>
+          <th>Fields</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let step of steps">
+          <td><strong>{{ step.name }}</strong></td>
+          <td>{{ step.description || 'No description' }}</td>
+          <td>{{ step.order }}</td>
+          <td>{{ step.fieldIds.length }} fields</td>
+          <td>{{ step.createdAt | date:'short' }}</td>
+          <td class="actions">
+            <a [routerLink]="['/steps', step.id]" class="btn btn-small btn-secondary">Edit</a>
+            <button (click)="deleteStep(step.id)" class="btn btn-small btn-danger">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noSteps>
+    <div class="empty-state" style="text-align: center; padding: 3rem;">
+      <h3>No steps found</h3>
+      <p>Create your first step to define workflow stages.</p>
+      <a routerLink="/steps/new" class="btn btn-primary">Create Step</a>
+    </div>
+  </ng-template>
+</div>

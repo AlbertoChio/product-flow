@@ -1,0 +1,48 @@
+<div class="list-container">
+  <div class="list-header">
+    <h2>Fields</h2>
+    <a routerLink="/fields/new" class="btn btn-primary">Create New Field</a>
+  </div>
+
+  <div class="data-table" *ngIf="fields$ | async as fields; else noFields">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Required</th>
+          <th>Default Value</th>
+          <th>Description</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let field of fields">
+          <td><strong>{{ field.name }}</strong></td>
+          <td><span class="field-type">{{ field.type | titlecase }}</span></td>
+          <td>
+            <span [class]="field.required ? 'status status-active' : 'status status-draft'">
+              {{ field.required ? 'Yes' : 'No' }}
+            </span>
+          </td>
+          <td>{{ field.defaultValue || 'None' }}</td>
+          <td>{{ field.description || 'No description' }}</td>
+          <td>{{ field.createdAt | date:'short' }}</td>
+          <td class="actions">
+            <a [routerLink]="['/fields', field.id]" class="btn btn-small btn-secondary">Edit</a>
+            <button (click)="deleteField(field.id)" class="btn btn-small btn-danger">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noFields>
+    <div class="empty-state" style="text-align: center; padding: 3rem;">
+      <h3>No fields found</h3>
+      <p>Create your first field to define data structure.</p>
+      <a routerLink="/fields/new" class="btn btn-primary">Create Field</a>
+    </div>
+  </ng-template>
+</div>

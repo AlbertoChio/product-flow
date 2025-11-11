@@ -1,0 +1,70 @@
+<div class="form-container">
+  <h2>{{ isEditMode ? 'Edit Step' : 'Create Step' }}</h2>
+  
+  <form [formGroup]="stepForm" (ngSubmit)="onSubmit()" class="step-form">
+    <div class="form-group">
+      <label for="name">Step Name *</label>
+      <input 
+        type="text" 
+        id="name" 
+        formControlName="name" 
+        class="form-control"
+        [class.error]="stepForm.get('name')?.invalid && stepForm.get('name')?.touched">
+      <div class="error-message" *ngIf="stepForm.get('name')?.invalid && stepForm.get('name')?.touched">
+        <span *ngIf="stepForm.get('name')?.errors?.['required']">Step name is required</span>
+        <span *ngIf="stepForm.get('name')?.errors?.['minlength']">Step name must be at least 2 characters</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea 
+        id="description" 
+        formControlName="description" 
+        class="form-control"
+        rows="3"
+        placeholder="Enter step description..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="order">Order *</label>
+      <input 
+        type="number" 
+        id="order" 
+        formControlName="order" 
+        class="form-control"
+        min="1"
+        [class.error]="stepForm.get('order')?.invalid && stepForm.get('order')?.touched">
+      <div class="error-message" *ngIf="stepForm.get('order')?.invalid && stepForm.get('order')?.touched">
+        <span *ngIf="stepForm.get('order')?.errors?.['required']">Order is required</span>
+        <span *ngIf="stepForm.get('order')?.errors?.['min']">Order must be at least 1</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Associated Fields</label>
+      <div class="checkbox-list" *ngIf="fields$ | async as fields">
+        <div class="checkbox-item" *ngFor="let field of fields">
+          <input 
+            type="checkbox" 
+            [id]="'field-' + field.id"
+            [checked]="isFieldSelected(field.id)"
+            (change)="onFieldChange(field.id, $any($event.target).checked)">
+          <label [for]="'field-' + field.id">
+            {{ field.name }} ({{ field.type }})
+            <span class="step-description" *ngIf="field.description">- {{ field.description }}</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="stepForm.invalid">
+        {{ isEditMode ? 'Update' : 'Create' }} Step
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

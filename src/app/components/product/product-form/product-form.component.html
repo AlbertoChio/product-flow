@@ -1,0 +1,227 @@
+<div class="enhanced-product-form">
+  <div class="form-header">
+    <h2>{{ isEditMode ? 'Edit Product' : 'Create Product' }}</h2>
+    <p>Drag and drop to organize steps and fields for your product workflow</p>
+  </div>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+    <!-- Basic Product Info -->
+    <div class="product-basic-info">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Product Name *</label>
+          <input 
+            type="text" 
+            id="name" 
+            formControlName="name" 
+            class="form-control"
+            [class.error]="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+          <div class="error-message" *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+            <span *ngIf="productForm.get('name')?.errors?.['required']">Product name is required</span>
+            <span *ngIf="productForm.get('name')?.errors?.['minlength']">Product name must be at least 2 characters</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="status">Status *</label>
+          <select id="status" formControlName="status" class="form-control">
+            <option *ngFor="let status of availableStatuses" [value]="status">
+              {{ status | titlecase }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea 
+          id="description" 
+          formControlName="description" 
+          class="form-control"
+          rows="2"
+          placeholder="Enter product description..."></textarea>
+      </div>
+    </div>
+
+    <!-- Workflow Builder -->
+    <div class="workflow-builder">
+      <h3>Product Workflow</h3>
+      
+      <div class="workflow-content">
+        <!-- Available Steps -->
+        <div class="available-items">
+          <div class="section-header">
+            <h4>Available Steps</h4>
+            <button type="button" class="btn btn-small btn-primary" (click)="toggleNewStepForm()">
+              {{ showNewStepForm ? 'Cancel' : 'Create Step' }}
+            </button>
+          </div>
+
+          <!-- New Step Form -->
+          <div class="new-item-form" *ngIf="showNewStepForm" formGroupName="newStep">
+            <div class="form-row">
+              <input 
+                type="text" 
+                formControlName="name" 
+                placeholder="Step name"
+                class="form-control">
+              <input 
+                type="text" 
+                formControlName="description" 
+                placeholder="Description (optional)"
+                class="form-control">
+              <button type="button" class="btn btn-small btn-primary" (click)="createNewStep()">Add</button>
+            </div>
+          </div>
+
+          <div class="drop-zone available-steps" 
+               cdkDropList
+               #availableStepsList="cdkDropList"
+               [cdkDropListData]="availableSteps"
+               [cdkDropListConnectedTo]="[productStepsList]"
+               (cdkDropListDropped)="dropAvailableStep($event)">
+            <div class="drag-item step-item" 
+                 *ngFor="let step of availableSteps" 
+                 cdkDrag>
+              <div class="item-content">
+                <strong>{{ step.name }}</strong>
+                <span class="item-description">{{ step.description }}</span>
+                <span class="field-count">{{ step.fieldIds.length }} fields</span>
+              </div>
+            </div>
+            <div class="drop-placeholder" *ngIf="availableSteps.length === 0">
+              No available steps. Create new ones above.
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Steps (Workflow) -->
+        <div class="workflow-steps">
+          <h4>Product Workflow Steps</h4>
+          
+          <div class="drop-zone product-steps" 
+               cdkDropList
+               #productStepsList="cdkDropList"
+               [cdkDropListData]="productSteps"
+               [cdkDropListConnectedTo]="[availableStepsList]"
+               (cdkDropListDropped)="dropStep($event)">
+            <div class="drag-item workflow-step" 
+                 *ngFor="let step of productSteps; let i = index" 
+                 cdkDrag>
+              <div class="step-header">
+                <div class="step-info">
+                  <span class="step-order">{{ i + 1 }}.</span>
+                  <strong>{{ step.name }}</strong>
+                  <span class="step-description">{{ step.description }}</span>
+                </div>
+                <button type="button" 
+                        class="btn btn-small btn-secondary"
+                        (click)="toggleFieldsForStep(step.id)">
+                  {{ selectedStepForFields === step.id ? 'Hide' : 'Show' }} Fields ({{ step.fieldIds.length }})
+                </button>
+              </div>
+
+              <!-- Step Fields -->
+              <div class="step-fields" *ngIf="selectedStepForFields === step.id">
+                <div class="fields-section">
+                  <h5>Step Fields</h5>
+                  <div class="drop-zone step-field-zone"
+                       cdkDropList
+                       [id]="'step-fields-' + step.id"
+                       [cdkDropListData]="getFieldsForStep(step.id)"
+                       [cdkDropListConnectedTo]="['available-fields-list']"
+                       (cdkDropListDropped)="dropField($event, step.id)">
+                    <div class="field-item" 
+                         *ngFor="let field of getFieldsForStep(step.id)" 
+                         cdkDrag
+                         [cdkDragData]="field">
+                      <span class="field-name">{{ field.name }}</span>
+                      <span class="field-type">({{ field.type }})</span>
+                      <span class="required-indicator" *ngIf="field.required">*</span>
+                      <button type="button" 
+                              class="btn btn-small btn-danger"
+                              (click)="removeFieldFromStep(step.id, field.id)">×</button>
+                    </div>
+                    <div class="drop-placeholder" *ngIf="getFieldsForStep(step.id).length === 0">
+                      Drop fields here or drag from available fields
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="drop-placeholder" *ngIf="productSteps.length === 0">
+              Drag steps here to build your workflow
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Available Fields -->
+      <div class="available-fields">
+        <div class="section-header">
+          <h4>Available Fields</h4>
+          <button type="button" class="btn btn-small btn-primary" (click)="toggleNewFieldForm()">
+            {{ showNewFieldForm ? 'Cancel' : 'Create Field' }}
+          </button>
+        </div>
+
+        <!-- New Field Form -->
+        <div class="new-item-form" *ngIf="showNewFieldForm" formGroupName="newField">
+          <div class="form-row">
+            <input 
+              type="text" 
+              formControlName="name" 
+              placeholder="Field name"
+              class="form-control">
+            <select formControlName="type" class="form-control">
+              <option *ngFor="let type of availableFieldTypes" [value]="type">
+                {{ type | titlecase }}
+              </option>
+            </select>
+            <label class="checkbox-label">
+              <input type="checkbox" formControlName="required">
+              Required
+            </label>
+            <button type="button" class="btn btn-small btn-primary" (click)="createNewField()">Add</button>
+          </div>
+          <input 
+            type="text" 
+            formControlName="description" 
+            placeholder="Field description (optional)"
+            class="form-control">
+        </div>
+
+        <div class="drop-zone available-fields-list" 
+             cdkDropList
+             id="available-fields-list"
+             #availableFieldsList="cdkDropList"
+             [cdkDropListData]="availableFields"
+             [cdkDropListConnectedTo]="getStepFieldConnections()"
+             (cdkDropListDropped)="dropAvailableField($event)">
+          <div class="drag-item field-item" 
+               *ngFor="let field of availableFields" 
+               cdkDrag
+               [cdkDragData]="field">
+            <span class="field-name">{{ field.name }}</span>
+            <span class="field-type">({{ field.type }})</span>
+            <span class="required-indicator" *ngIf="field.required">*</span>
+            <span class="field-description" *ngIf="field.description">- {{ field.description }}</span>
+          </div>
+          <div class="drop-placeholder" *ngIf="availableFields.length === 0">
+            No available fields. Create new ones above.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="productForm.get('name')?.invalid">
+        {{ isEditMode ? 'Update' : 'Create' }} Product
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>
