@@ -11,8 +11,8 @@
         class="form-control"
         [class.error]="fieldForm.get('name')?.invalid && fieldForm.get('name')?.touched">
       <div class="error-message" *ngIf="fieldForm.get('name')?.invalid && fieldForm.get('name')?.touched">
-        <span *ngIf="fieldForm.get('name')?.errors?.['required']">Field name is required</span>
-        <span *ngIf="fieldForm.get('name')?.errors?.['minlength']">Field name must be at least 2 characters</span>
+        <span *ngIf="fieldForm.get('name')?.errors?.required">Field name is required</span>
+        <span *ngIf="fieldForm.get('name')?.errors?.minlength">Field name must be at least 2 characters</span>
       </div>
     </div>
 

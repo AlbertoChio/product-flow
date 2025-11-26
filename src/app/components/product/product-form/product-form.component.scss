@@ -238,6 +238,29 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem;
+    position: relative;
+
+    &.draggable-field {
+      cursor: move;
+      padding-left: 2rem;
+      
+      &:hover {
+        background-color: #f8f9fa;
+      }
+      
+      .drag-handle {
+        position: absolute;
+        left: 0.25rem;
+        color: #999;
+        font-size: 0.875rem;
+        cursor: grab;
+        user-select: none;
+        
+        &:active {
+          cursor: grabbing;
+        }
+      }
+    }
 
     .field-name {
       font-weight: 500;

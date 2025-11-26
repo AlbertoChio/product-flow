@@ -11,8 +11,8 @@
         class="form-control"
         [class.error]="stepForm.get('name')?.invalid && stepForm.get('name')?.touched">
       <div class="error-message" *ngIf="stepForm.get('name')?.invalid && stepForm.get('name')?.touched">
-        <span *ngIf="stepForm.get('name')?.errors?.['required']">Step name is required</span>
-        <span *ngIf="stepForm.get('name')?.errors?.['minlength']">Step name must be at least 2 characters</span>
+        <span *ngIf="stepForm.get('name')?.errors?.required">Step name is required</span>
+        <span *ngIf="stepForm.get('name')?.errors?.minlength">Step name must be at least 2 characters</span>
       </div>
     </div>
 
@@ -36,8 +36,8 @@
         min="1"
         [class.error]="stepForm.get('order')?.invalid && stepForm.get('order')?.touched">
       <div class="error-message" *ngIf="stepForm.get('order')?.invalid && stepForm.get('order')?.touched">
-        <span *ngIf="stepForm.get('order')?.errors?.['required']">Order is required</span>
-        <span *ngIf="stepForm.get('order')?.errors?.['min']">Order must be at least 1</span>
+        <span *ngIf="stepForm.get('order')?.errors?.required">Order is required</span>
+        <span *ngIf="stepForm.get('order')?.errors?.min">Order must be at least 1</span>
       </div>
     </div>
 

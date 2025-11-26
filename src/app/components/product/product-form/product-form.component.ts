@@ -148,10 +148,8 @@ export class ProductFormComponent implements OnInit {
     if (!step) return;
 
     if (event.previousContainer === event.container) {
-      // Reorder within step fields
-      const stepFields = this.getFieldsForStep(stepId);
-      moveItemInArray(stepFields, event.previousIndex, event.currentIndex);
-      step.fieldIds = stepFields.map(f => f.id);
+      // Reorder within step fields - work directly with fieldIds array
+      moveItemInArray(step.fieldIds, event.previousIndex, event.currentIndex);
     } else {
       // Add field to step from available fields
       const draggedField = event.item.data as Field;
@@ -258,7 +256,11 @@ export class ProductFormComponent implements OnInit {
   getFieldsForStep(stepId: string): Field[] {
     const step = this.productSteps.find(s => s.id === stepId);
     if (!step) return [];
-    return this.availableFields.filter(field => step.fieldIds.includes(field.id));
+    
+    // Map fieldIds to actual fields in order
+    return step.fieldIds
+      .map(fieldId => this.availableFields.find(f => f.id === fieldId))
+      .filter(field => field !== undefined) as Field[];
   }
 
   toggleFieldsForStep(stepId: string): void {
